@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Leap Gesture Demo</title>
+    <style>
+      body { margin: 0; background: #121212; color: white; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; overflow: hidden; }
+      #app { display: flex; width: 100vw; height: 100vh; }
+      #sidebar { width: 350px; background: #1e1e1e; padding: 20px; box-shadow: 2px 0 10px rgba(0,0,0,0.5); z-index: 10; overflow-y: auto; }
+      #canvas-container { flex-grow: 1; position: relative; }
+      
+      .stat-group { margin-bottom: 25px; border-bottom: 1px solid #333; padding-bottom: 15px; }
+      .stat-label { font-size: 0.8rem; color: #aaa; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+      .stat-value { font-size: 1.2rem; font-weight: bold; margin-bottom: 10px; }
+      
+      .meter-bg { background: #333; height: 12px; border-radius: 6px; width: 100%; position: relative; margin-top: 5px; }
+      .meter-fill { background: #00ff88; height: 100%; border-radius: 6px; width: 0%; transition: width 0.1s ease-out; }
+      
+      .finger-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin-top: 10px; }
+      .finger-box { background: #333; padding: 10px 2px; text-align: center; border-radius: 4px; font-size: 0.7rem; color: #666; }
+      .finger-box.active { background: #00ff88; color: #000; font-weight: bold; }
+      
+      #status-pill { display: inline-block; padding: 4px 12px; border-radius: 12px; background: #ff4444; font-size: 0.7rem; font-weight: bold; margin-bottom: 20px; }
+      #status-pill.connected { background: #44ff44; color: #000; }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <div id="sidebar">
+        <h1>Gesture Lab</h1>
+        <div id="status-pill">DISCONNECTED</div>
+
+        <div class="stat-group">
+          <div class="stat-label">Pinch Strength</div>
+          <div id="pinch-val" class="stat-value">0%</div>
+          <div class="meter-bg"><div id="pinch-meter" class="meter-fill"></div></div>
+        </div>
+
+        <div class="stat-group">
+          <div class="stat-label">Grab Strength</div>
+          <div id="grab-val" class="stat-value">0%</div>
+          <div class="meter-bg"><div id="grab-meter" class="meter-fill" style="background: #00ccff;"></div></div>
+        </div>
+
+        <div class="stat-group">
+          <div class="stat-label">Fingers Extended</div>
+          <div class="finger-grid">
+            <div id="f0" class="finger-box">THM</div>
+            <div id="f1" class="finger-box">IDX</div>
+            <div id="f2" class="finger-box">MID</div>
+            <div id="f3" class="finger-box">RNG</div>
+            <div id="f4" class="finger-box">PNK</div>
+          </div>
+        </div>
+
+        <div class="stat-group">
+          <div class="stat-label">Palm Rotation</div>
+          <div style="font-family: monospace; font-size: 0.9rem;">
+            P: <span id="pitch">0.00</span><br>
+            R: <span id="roll">0.00</span><br>
+            Y: <span id="yaw">0.00</span>
+          </div>
+        </div>
+      </div>
+      <div id="canvas-container"></div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
